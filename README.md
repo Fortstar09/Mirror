@@ -2,6 +2,42 @@
 
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
+## Brand colors
+
+The shared brand color is `#3490E7` in `src/constants/theme.ts`. Use its
+`onBrand`, `brandText`, and `brandTint` companions to keep text readable.
+Onboarding retains its existing screen backgrounds.
+
+## Local data
+
+The app stores a versioned JSON document in AsyncStorage (`mirror:local-db:v1`).
+It contains the profile (name, reminder time and avatar), habit documents, and
+daily snapshots. Habit IDs stay stable, and deleting a habit marks it inactive
+and removes it from today without changing past snapshots. New habits appear
+today. Missed days are reconstructed using habit activation and deletion dates.
+
+Existing onboarding data, avatar settings and daily records are migrated on
+first use. Legacy keys remain as backups and are not used after migration.
+Legacy habit creation timestamps are unknown and saved as `null`. The database
+is local to the device, unencrypted, and is not synced or backed up online.
+Gallery images are stored in the app's documents directory on native devices.
+
+Run the storage tests with `node --test tests/storage.test.cjs`.
+
+## Daily reminders
+
+On iOS and Android, completing onboarding requests notification permission and
+schedules a repeating local reminder at the saved time. Changing the time
+reschedules it. Existing users can enable reminders from the home screen.
+Notifications must be allowed in device settings; Android's daily reminder
+channel must also be enabled. Web stores the time but cannot send reminders.
+Android delivery may be delayed by system battery restrictions.
+
+To check on a device, allow notifications, set the reminder a few minutes ahead,
+and background the app. A new native build is needed for notification icon
+configuration changes. Run the scheduling tests with
+`node --test tests/notifications.test.cjs`.
+
 ## Get started
 
 1. Install dependencies
