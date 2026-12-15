@@ -17,7 +17,8 @@
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.fortstar.Mirror"
     },
     "web": {
       "output": "server",
@@ -37,12 +38,26 @@
       "expo-secure-store",
       [
         "expo-notifications",
-        { "icon": "./assets/notification-icon.png", "color": "#3490E7" }
-      ]
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#3490E7"
+        }
+      ],
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "ca0fe8a8-a0a2-401a-916f-d1b0ef2e1c7a"
+      }
     }
   }
 }
