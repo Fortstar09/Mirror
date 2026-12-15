@@ -121,6 +121,9 @@ test("reports unsupported platforms and scheduling failures", async () => {
   await assert.rejects(android.service.syncDailyReminder(), /did not retain/);
   android.setTime("25:00");
   await assert.rejects(android.service.syncDailyReminder(), /invalid/);
+  android.setTime("10:15");
+  android.notifications.scheduleNotificationAsync = async () => { throw new Error("Scheduling failed"); };
+  await assert.rejects(android.service.syncDailyReminder(), /Scheduling failed/);
 });
 
 test("serializes concurrent requests and reads the latest saved time", async () => {

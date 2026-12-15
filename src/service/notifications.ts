@@ -1,5 +1,6 @@
 import { getLocalDatabase } from "@/store/storage";
 import * as Notifications from "expo-notifications";
+import { AndroidImportance, IosAuthorizationStatus } from "expo-notifications";
 import { Platform } from "react-native";
 
 const CHANNEL_ID = "daily-reminder";
@@ -25,9 +26,9 @@ if (Platform.OS === "android" || Platform.OS === "ios") {
 function isAllowed(permission: Notifications.NotificationPermissionsStatus) {
   if (Platform.OS === "ios" && permission.ios) {
     return (
-      permission.ios.status === Notifications.IosAuthorizationStatus.AUTHORIZED ||
-      permission.ios.status === Notifications.IosAuthorizationStatus.PROVISIONAL ||
-      permission.ios.status === Notifications.IosAuthorizationStatus.EPHEMERAL
+      permission.ios.status === IosAuthorizationStatus.AUTHORIZED ||
+      permission.ios.status === IosAuthorizationStatus.PROVISIONAL ||
+      permission.ios.status === IosAuthorizationStatus.EPHEMERAL
     );
   }
   return permission.granted;
@@ -55,7 +56,7 @@ async function synchronize(requestPermission: boolean): Promise<ReminderStatus> 
   if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
       name: "Daily reminder",
-      importance: Notifications.AndroidImportance.DEFAULT,
+      importance: AndroidImportance.DEFAULT,
     });
   }
 
@@ -91,7 +92,7 @@ async function synchronize(requestPermission: boolean): Promise<ReminderStatus> 
 
   if (Platform.OS === "android") {
     const channel = await Notifications.getNotificationChannelAsync(CHANNEL_ID);
-    if (channel?.importance === Notifications.AndroidImportance.NONE) {
+    if (channel?.importance === AndroidImportance.NONE) {
       return "channel-disabled";
     }
   }
